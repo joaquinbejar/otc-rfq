@@ -154,7 +154,7 @@ config = "0.15"
 dotenvy = "0.15"
 
 # Messaging
-async-nats = "0.50" # DO NOT DOWNGRADE FROM 0.46
+async-nats = "0.53" # DO NOT DOWNGRADE FROM 0.46
 
 # Utilities
 async-trait = "0.1"
