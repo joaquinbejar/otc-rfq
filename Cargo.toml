@@ -184,7 +184,7 @@ ironfix-engine = "0.4"
 
 # IronSBE for binary encoding
 ironsbe-core = "0.7"
-ironsbe-schema = "0.7"
+ironsbe-schema = "0.9"
 ironsbe-codegen = "0.7"
 
 [features]
