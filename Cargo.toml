@@ -163,7 +163,7 @@ parking_lot = "0.13"
 dashmap = "6.2"
 governor = "0.10"
 bytes = "1.12"
-printpdf = "0.12" # DO NOT DOWNGRADE FROM 0.9
+printpdf = "0.14" # DO NOT DOWNGRADE FROM 0.9
 schemars = "1.2" # DO NOT DOWNGRADE FROM 1.2
 clap = { version = "4.6", features = ["derive"] }
 
