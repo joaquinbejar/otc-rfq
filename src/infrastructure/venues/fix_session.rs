@@ -104,7 +104,7 @@ impl FixSession {
         Self {
             config,
             sequence_manager: SequenceManager::new(),
-            heartbeat_manager: HeartbeatManager::new(heartbeat_interval),
+            heartbeat_manager: HeartbeatManager::new(heartbeat_interval, std::time::Instant::now()),
             state: FixSessionState::Disconnected,
         }
     }
@@ -131,7 +131,7 @@ impl FixSession {
                 NonZeroU64::new(sender_seq).unwrap_or(NonZeroU64::MIN),
                 NonZeroU64::new(target_seq).unwrap_or(NonZeroU64::MIN),
             ),
-            heartbeat_manager: HeartbeatManager::new(heartbeat_interval),
+            heartbeat_manager: HeartbeatManager::new(heartbeat_interval, std::time::Instant::now()),
             state: FixSessionState::Disconnected,
         }
     }
@@ -233,7 +233,8 @@ impl FixSession {
     /// Records that a message was sent.
     #[inline]
     pub fn on_message_sent(&mut self) {
-        self.heartbeat_manager.on_message_sent();
+        self.heartbeat_manager
+            .on_message_sent(std::time::Instant::now());
     }
 
     /// Records that a message was received.
@@ -244,22 +245,27 @@ impl FixSession {
     /// * `test_req_id` - The TestReqID from the Heartbeat, if present
     #[inline]
     pub fn on_message_received(&mut self, is_heartbeat: bool, test_req_id: Option<&str>) {
-        self.heartbeat_manager
-            .on_message_received(is_heartbeat, test_req_id);
+        self.heartbeat_manager.on_message_received(
+            is_heartbeat,
+            test_req_id,
+            std::time::Instant::now(),
+        );
     }
 
     /// Checks if a heartbeat should be sent.
     #[inline]
     #[must_use]
     pub fn should_send_heartbeat(&self) -> bool {
-        self.heartbeat_manager.should_send_heartbeat()
+        self.heartbeat_manager
+            .should_send_heartbeat(std::time::Instant::now())
     }
 
     /// Checks if a TestRequest should be sent.
     #[inline]
     #[must_use]
     pub fn should_send_test_request(&self) -> bool {
-        self.heartbeat_manager.should_send_test_request()
+        self.heartbeat_manager
+            .should_send_test_request(std::time::Instant::now())
     }
 
     /// Records that a TestRequest was sent.
@@ -270,14 +276,15 @@ impl FixSession {
     #[inline]
     pub fn on_test_request_sent(&mut self, test_req_id: impl Into<String>) {
         self.heartbeat_manager
-            .on_test_request_sent(test_req_id.into());
+            .on_test_request_sent(test_req_id.into(), std::time::Instant::now());
     }
 
     /// Checks if the session has timed out due to no heartbeat response.
     #[inline]
     #[must_use]
     pub fn is_timed_out(&self) -> bool {
-        self.heartbeat_manager.is_timed_out()
+        self.heartbeat_manager
+            .is_timed_out(std::time::Instant::now())
     }
 
     /// Transitions to connecting state.

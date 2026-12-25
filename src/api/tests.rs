@@ -49,7 +49,7 @@ fn create_test_token(secret: &str, exp_offset_secs: i64) -> String {
     encode(
         &Header::default(),
         &claims,
-        &EncodingKey::from_secret(secret.as_bytes()),
+        &EncodingKey::from_secret(secret.as_bytes()).unwrap(),
     )
     .unwrap()
 }

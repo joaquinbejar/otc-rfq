@@ -343,7 +343,8 @@ pub fn validate_jwt(token: &str, config: &AuthConfig) -> Result<Claims, AuthErro
         validation.set_audience(&[audience]);
     }
 
-    let key = DecodingKey::from_secret(config.secret.as_bytes());
+    let key = DecodingKey::from_secret(config.secret.as_bytes())
+        .map_err(|e| AuthError::ValidationFailed(e.to_string()))?;
 
     decode::<Claims>(token, &key, &validation)
         .map(|data| data.claims)
@@ -362,7 +363,8 @@ pub fn validate_jwt(token: &str, config: &AuthConfig) -> Result<Claims, AuthErro
 ///
 /// Returns an error if token encoding fails.
 pub fn create_jwt(claims: &Claims, secret: &str) -> Result<String, AuthError> {
-    let key = EncodingKey::from_secret(secret.as_bytes());
+    let key = EncodingKey::from_secret(secret.as_bytes())
+        .map_err(|e| AuthError::ValidationFailed(e.to_string()))?;
 
     encode(&Header::default(), claims, &key).map_err(|e| AuthError::ValidationFailed(e.to_string()))
 }
