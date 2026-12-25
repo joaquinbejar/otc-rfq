@@ -178,7 +178,7 @@ criterion = { version = "0.8", features = ["async_tokio"] }
 
 # IronFix for FIX protocol
 ironfix-core = "0.4"
-ironfix-tagvalue = "0.4"
+ironfix-tagvalue = "0.6"
 ironfix-session = "0.4"
 ironfix-engine = "0.4"
 
