@@ -180,7 +180,7 @@ criterion = { version = "0.8", features = ["async_tokio"] }
 ironfix-core = "0.4"
 ironfix-tagvalue = "0.4"
 ironfix-session = "0.4"
-ironfix-engine = "0.4"
+ironfix-engine = "0.6"
 
 # IronSBE for binary encoding
 ironsbe-core = "0.7"
