@@ -147,7 +147,7 @@ reqwest = { version = "0.13", features = ["json", "rustls", "query"] }
 lettre = { version = "0.11", default-features = false, features = ["tokio1", "tokio1-rustls-tls", "smtp-transport", "builder"] }
 
 # Authentication
-jsonwebtoken = { version = "11.1", features = ["rust_crypto"] }
+jsonwebtoken = { version = "12.0", features = ["rust_crypto"] }
 
 # Configuration
 config = "0.15"
@@ -177,15 +177,15 @@ testcontainers = "0.28"
 criterion = { version = "0.8", features = ["async_tokio"] }
 
 # IronFix for FIX protocol
-ironfix-core = "0.4"
-ironfix-tagvalue = "0.4"
-ironfix-session = "0.4"
-ironfix-engine = "0.4"
+ironfix-core = "0.6"
+ironfix-tagvalue = "0.6"
+ironfix-session = "0.6"
+ironfix-engine = "0.6"
 
 # IronSBE for binary encoding
-ironsbe-core = "0.7"
+ironsbe-core = "0.9"
 ironsbe-schema = "0.9"
-ironsbe-codegen = "0.7"
+ironsbe-codegen = "0.9"
 
 [features]
 default = []

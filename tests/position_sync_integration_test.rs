@@ -1,3 +1,5 @@
+//! Position synchronization integration tests.
+
 #![cfg(feature = "nats")]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, missing_docs)]
 
