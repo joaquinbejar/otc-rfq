@@ -92,7 +92,7 @@ jobs:
         env:
           RUST_LOG: warn
       - name: Upload to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: cobertura.xml
           fail_ci_if_error: false
