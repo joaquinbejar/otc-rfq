@@ -173,7 +173,7 @@ clap = { version = "4.6", features = ["derive"] }
 tokio-test = "0.4"
 wiremock = "0.6"
 proptest = "1.11"
-testcontainers = "0.28"
+testcontainers = "0.29"
 criterion = { version = "0.8", features = ["async_tokio"] }
 
 # IronFix for FIX protocol
