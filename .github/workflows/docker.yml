@@ -50,7 +50,7 @@ jobs:
             type=raw,value=latest,enable=${{ github.ref == format('refs/heads/{0}', 'main') }}
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: ./Docker/Dockerfile
@@ -91,7 +91,7 @@ jobs:
         uses: docker/setup-buildx-action@v4
 
       - name: Build development image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: ./Docker/dev.Dockerfile
